@@ -60,7 +60,7 @@ All editable content lives in `src/content/`:
 | `certifications.ts` | Certifications (`completed` / `pending`) and education |
 
 **Common updates**
-- **Replace the resume:** overwrite `public/resume/saqib-jamil-resume.pdf` with the new PDF, keeping the same file name.
+- **Replace the resume:** overwrite `public/resume/Saqib-Jamil-SQA-Automation-Engineer-Resume.pdf` with the new PDF, keeping the same file name.
 - **Change the photo:** replace `public/images/saqib-jamil.jpg` (a square JPEG under ~200 KB works best).
 - **ISTQB result arrives:** in `certifications.ts`, set the ISTQB entry's `status` to `"completed"` and remove its `note`. Also remove that entry from `learning` in `skills.ts`.
 - **Hide product names:** set `showProductNames: false` in `site.ts`. Every project then appears under its neutral description.
@@ -98,15 +98,28 @@ public/
 - **Accessibility.** The site has a skip link, semantic landmarks, labelled controls, form errors announced with `role="alert"`, visible focus rings, and reduced-motion support.
 - **Honest content.** No invented metrics. Skill and certification status is shown explicitly.
 
-## Deploying to Vercel
+## Deployment
 
-1. Push this folder to a GitHub repository.
-2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository. If the repo root is the parent folder, set **Root Directory** to `website`.
-3. Keep the defaults (framework: Next.js) and click **Deploy**.
-4. Under **Settings → Environment Variables**, add `NEXT_PUBLIC_SITE_URL` with the live URL (e.g. `https://saqib-jamil.vercel.app`), then redeploy. The sitemap, canonical URLs and social previews use this value.
+**Live site:** https://saqib-jamil.vercel.app
+**Hosting:** Vercel project `saqib-jamil` (team "Sakii"), linked to this repository.
 
-## Custom domain (later)
+- **Every push to `main` deploys to production automatically.** Pull requests and other branches get private preview URLs (Vercel Authentication protects previews only; production is public).
+- `NEXT_PUBLIC_SITE_URL` is set in Vercel (Production) to `https://saqib-jamil.vercel.app`. The sitemap, canonical URLs and social previews use it.
 
-1. Buy a domain, for example `saqibjamil.com`, from any registrar.
-2. In Vercel, open **Settings → Domains**, add the domain, and create the DNS records Vercel shows at your registrar.
-3. Update `NEXT_PUBLIC_SITE_URL` to the new domain and redeploy.
+**Typical update:** edit a file in `src/content/`, then
+
+```bash
+npm run build && npm test          # check locally first
+git add -A && git commit -m "Update content"
+git push                           # Vercel deploys in about a minute
+```
+
+To test the live site instead of a local build: `BASE_URL=https://saqib-jamil.vercel.app npm test`.
+
+## Custom domain (when you buy one)
+
+1. Buy a domain (e.g. `saqibjamil.com`) from any registrar: Namecheap, Cloudflare, GoDaddy, etc.
+2. In Vercel: **Project → Settings → Domains → Add**, enter the domain, and choose to redirect `www` to the bare domain (or the reverse).
+3. At your registrar, add the DNS records Vercel shows. Usually that's an `A` record for the bare domain pointing to Vercel's IP, and a `CNAME` for `www` pointing to Vercel's DNS target. Vercel issues HTTPS automatically once the DNS is correct (minutes, up to 48 hours).
+4. In Vercel: **Settings → Environment Variables**, change `NEXT_PUBLIC_SITE_URL` to `https://your-domain.com`, then redeploy (**Deployments → ⋯ → Redeploy**) so canonical URLs and the sitemap use the new domain.
+5. Update the domain in your resume, LinkedIn and GitHub profile. `saqib-jamil.vercel.app` keeps working too.

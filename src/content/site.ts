@@ -51,7 +51,7 @@ export const site = {
   },
 
   /** Replace the PDF at this path to update the resume — no code changes needed. */
-  resumePath: "/resume/saqib-jamil-resume.pdf",
+  resumePath: "/resume/Saqib-Jamil-SQA-Automation-Engineer-Resume.pdf",
   resumeFileName: "Saqib-Jamil-SQA-Automation-Engineer-Resume.pdf",
 
   photo: "/images/saqib-jamil.jpg",
